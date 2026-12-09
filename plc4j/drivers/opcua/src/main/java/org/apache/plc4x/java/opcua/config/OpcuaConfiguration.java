@@ -103,7 +103,7 @@ public class OpcuaConfiguration implements Configuration {
 
     @ConfigurationParameter("generated-key-size")
     @IntDefaultValue(CertificateGenerator.DEFAULT_KEY_SIZE)
-    @Description("Size in bits of the RSA key of the certificate the driver generates when no `tls.keystore` is configured. It is ignored when a key store is supplied, as the key then comes from that store. The default of 3072 is the smallest size CNSA accepts; 4096 is a common server requirement. The legacy `Basic128Rsa15` and `Basic256` policies allow at most 2048, so the driver generates a 2048 bit key for them.")
+    @Description("Size in bits of the RSA key of the certificate the driver generates when no `tls.keystore` is configured. It is ignored when a key store is supplied, as the key then comes from that store. The default of 3072 is the smallest size CNSA accepts; 4096 is a common server requirement. The legacy `Basic128Rsa15` and `Basic256` policies are specified for at most 2048, so unless a size is set the driver generates a 2048 bit key for them.")
     private int generatedKeySize;
 
     @ConfigurationParameter("server-certificate-file")

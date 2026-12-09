@@ -104,12 +104,14 @@ class OpcuaDriverContextTest {
     }
 
     /**
-     * OPC UA Part 7 caps the legacy SHA-1 policies at 2048 bit keys, so a larger key would be out of spec.
+     * OPC UA Part 7 specifies the legacy SHA-1 policies for keys of at most 2048 bits, so the default stays there
+     * for them, while an explicitly requested size is still honoured for servers that demand more.
      */
     @Test
-    void capsTheGeneratedKeyForLegacyPolicies() throws Exception {
+    void keepsLegacyPoliciesAt2048BitsUnlessASizeIsRequested() throws Exception {
         assertThat(generatedKeySize(SecurityPolicy.Basic128Rsa15, CertificateGenerator.DEFAULT_KEY_SIZE)).isEqualTo(2048);
-        assertThat(generatedKeySize(SecurityPolicy.Basic256, 4096)).isEqualTo(2048);
+        assertThat(generatedKeySize(SecurityPolicy.Basic256, CertificateGenerator.DEFAULT_KEY_SIZE)).isEqualTo(2048);
+        assertThat(generatedKeySize(SecurityPolicy.Basic256, 4096)).isEqualTo(4096);
     }
 
     @Test

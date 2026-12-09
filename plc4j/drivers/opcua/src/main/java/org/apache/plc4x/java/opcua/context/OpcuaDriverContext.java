@@ -99,10 +99,10 @@ public class OpcuaDriverContext {
             }
             SecurityPolicy policy = configuration.getSecurityPolicy();
             if ((policy == SecurityPolicy.Basic128Rsa15 || policy == SecurityPolicy.Basic256)
-                && keySize > CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE) {
-                LOGGER.warn("Security policy {} allows RSA keys of at most {} bits; generating a {} bit key instead of {}."
-                    + " Move to Basic256Sha256 or newer to use a stronger key.",
-                    policy, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE, keySize);
+                && keySize == CertificateGenerator.DEFAULT_KEY_SIZE) {
+                LOGGER.warn("Security policy {} is specified for RSA keys of at most {} bits; generating a {} bit key."
+                    + " Set 'generated-key-size' to override, or move to Basic256Sha256 or newer for a stronger key.",
+                    policy, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE);
                 keySize = CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE;
             } else if (keySize < CertificateGenerator.DEFAULT_KEY_SIZE) {
                 LOGGER.warn("Generating a {} bit RSA key; CNSA requires at least {} bits.", keySize, CertificateGenerator.DEFAULT_KEY_SIZE);
