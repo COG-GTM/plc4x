@@ -75,6 +75,16 @@ class OpcuaConfigurationTest {
     }
 
     @Test
+    void generatedKeySizeDefaultsToTheCnsaMinimum() {
+        // NSA PP-26-4956: RSA-2048 no longer meets the CNSA baseline, the default has to be 3072 or more.
+        ConfigurationFactory factory = new ConfigurationFactory();
+        assertThat(factory.createConfiguration(OpcuaConfiguration.class, "")
+            .getGeneratedKeySize()).isGreaterThanOrEqualTo(3072);
+        assertThat(factory.createConfiguration(OpcuaConfiguration.class, "generated-key-size=4096")
+            .getGeneratedKeySize()).isEqualTo(4096);
+    }
+
+    @Test
     void browseBoundsAreConfigurable() {
         // A browse walks whatever tree the server describes, and how large that is cannot be
         // known before walking it - so each of the three ways it can run away has a knob.

@@ -34,6 +34,9 @@ import (
 	"github.com/apache/plc4x/plc4go/spi/errors"
 )
 
+// defaultKeySize is the smallest RSA modulus CNSA accepts (NSA PP-26-4956).
+const defaultKeySize = 3072
+
 func generateCertificate() (*CertificateKeyPair, error) {
 	// From: https://gist.github.com/shaneutt/5e1995295cff6721c89a71d13a71c251
 	// set up our CA certificate
@@ -56,7 +59,7 @@ func generateCertificate() (*CertificateKeyPair, error) {
 	}
 
 	// create our private and public key
-	caPrivateKey, err := rsa.GenerateKey(rand.Reader, 2048)
+	caPrivateKey, err := rsa.GenerateKey(rand.Reader, defaultKeySize)
 	if err != nil {
 		return nil, errors.Wrap(err, "error generating key")
 	}
@@ -108,7 +111,7 @@ func generateCertificate() (*CertificateKeyPair, error) {
 		return nil, errors.Wrap(err, "error generating key")
 	}
 
-	certBytes, err := x509.CreateCertificate(rand.Reader, cert, ca, &certPrivateKey.PublicKey, caPrivateKeyPEM)
+	certBytes, err := x509.CreateCertificate(rand.Reader, cert, ca, &certPrivateKey.PublicKey, caPrivateKey)
 	if err != nil {
 		return nil, errors.Wrap(err, "error creating certificate")
 	}

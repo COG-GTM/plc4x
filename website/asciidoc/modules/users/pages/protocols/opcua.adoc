@@ -230,8 +230,10 @@ connection vulnerable to man-in-the-middle attacks and is intended for local tes
 ==== Client certificate
 
 If no `tls.keystore` is configured, the driver generates a self-signed application instance
-certificate for the session. It is a 2048 bit RSA key signed with SHA-256; use
-`generated-key-size` to ask for a larger key when the server demands one:
+certificate for the session. It is a 3072 bit RSA key signed with SHA-256, the smallest size CNSA
+accepts. The legacy `Basic128Rsa15` and `Basic256` policies allow at most 2048 bits, so for them the
+driver generates a 2048 bit key and logs a warning. Use `generated-key-size` to ask for a larger key
+when the server demands one:
 
 ----
 opcua:tcp://127.0.0.1:12686?security-policy=Basic256Sha256&message-security=SIGN_ENCRYPT&generated-key-size=4096

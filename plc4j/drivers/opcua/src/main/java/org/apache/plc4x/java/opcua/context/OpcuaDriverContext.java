@@ -97,6 +97,16 @@ public class OpcuaDriverContext {
                 throw new IllegalArgumentException("'generated-key-size' has to be a multiple of 1024"
                     + " and at least 2048, was " + keySize);
             }
+            SecurityPolicy policy = configuration.getSecurityPolicy();
+            if ((policy == SecurityPolicy.Basic128Rsa15 || policy == SecurityPolicy.Basic256)
+                && keySize > CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE) {
+                LOGGER.warn("Security policy {} allows RSA keys of at most {} bits; generating a {} bit key instead of {}."
+                    + " Move to Basic256Sha256 or newer to use a stronger key.",
+                    policy, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE, CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE, keySize);
+                keySize = CertificateGenerator.LEGACY_POLICY_MAX_KEY_SIZE;
+            } else if (keySize < CertificateGenerator.DEFAULT_KEY_SIZE) {
+                LOGGER.warn("Generating a {} bit RSA key; CNSA requires at least {} bits.", keySize, CertificateGenerator.DEFAULT_KEY_SIZE);
+            }
             LOGGER.info("Client certificate not provided, creating temporary {} bit certificate and private key", keySize);
             certificateKeyPair = CertificateGenerator.generateCertificate(keySize);
         } else {
