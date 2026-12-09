@@ -47,11 +47,20 @@ public class CertificateGenerator<PKCS10CertificateRequest> {
     private static final Logger LOGGER = LoggerFactory.getLogger(CertificateGenerator.class);
     private static final String APPURI = "urn:eclipse:milo:plc4x:server";
 
-    /** Key size used when the connection string doesn't ask for a specific one. */
-    public static final int DEFAULT_KEY_SIZE = 2048;
+    /**
+     * Key size used when the connection string doesn't ask for a specific one. 3072 bits is the
+     * smallest RSA modulus CNSA accepts (NSA PP-26-4956); 2048 bits no longer meets that baseline.
+     */
+    public static final int DEFAULT_KEY_SIZE = 3072;
 
     /**
-     * Generates a self-signed application instance certificate with a 2048 bit key.
+     * Largest key the legacy SHA-1 security policies allow (OPC UA Part 7: AsymmetricKeyLength
+     * 1024-2048 for Basic128Rsa15 and Basic256).
+     */
+    public static final int LEGACY_POLICY_MAX_KEY_SIZE = 2048;
+
+    /**
+     * Generates a self-signed application instance certificate with a {@link #DEFAULT_KEY_SIZE} bit key.
      */
     public static CertificateKeyPair generateCertificate() {
         return generateCertificate(DEFAULT_KEY_SIZE);

@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.security.cert.X509Certificate;
 
 import org.apache.plc4x.java.spi.config.Configuration;
+import org.apache.plc4x.java.opcua.context.CertificateGenerator;
 import org.apache.plc4x.java.opcua.security.MessageSecurity;
 import org.apache.plc4x.java.opcua.security.SecurityPolicy;
 import org.apache.plc4x.java.spi.config.annotations.ComplexConfigurationParameter;
@@ -101,8 +102,8 @@ public class OpcuaConfiguration implements Configuration {
     private String keyStorePassword;
 
     @ConfigurationParameter("generated-key-size")
-    @IntDefaultValue(2048)
-    @Description("Size in bits of the RSA key of the certificate the driver generates when no `tls.keystore` is configured. It is ignored when a key store is supplied, as the key then comes from that store. Some servers require a minimum size; 4096 is a common requirement.")
+    @IntDefaultValue(CertificateGenerator.DEFAULT_KEY_SIZE)
+    @Description("Size in bits of the RSA key of the certificate the driver generates when no `tls.keystore` is configured. It is ignored when a key store is supplied, as the key then comes from that store. The default of 3072 is the smallest size CNSA accepts; 4096 is a common server requirement. The legacy `Basic128Rsa15` and `Basic256` policies are specified for at most 2048, so unless a size is set the driver generates a 2048 bit key for them.")
     private int generatedKeySize;
 
     @ConfigurationParameter("server-certificate-file")

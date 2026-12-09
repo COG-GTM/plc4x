@@ -27,10 +27,12 @@ import java.util.stream.Stream;
 import static org.apache.plc4x.java.opcua.context.OpcuaDriverContext.INET_ADDRESS_PATTERN;
 import static org.apache.plc4x.java.opcua.context.OpcuaDriverContext.URI_PATTERN;
 import java.lang.reflect.Field;
+import java.security.interfaces.RSAPublicKey;
 import org.apache.plc4x.java.opcua.config.OpcuaConfiguration;
 import org.apache.plc4x.java.opcua.security.SecurityPolicy;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class OpcuaDriverContextTest {
 
@@ -88,6 +90,44 @@ class OpcuaDriverContextTest {
         assertThat(ctx.getCertificateKeyPair()).isNull();
         assertThat(ctx.getServerCertificate()).isNull();
         assertThat(ctx.getApplicationUri()).isEmpty();
+    }
+
+    @Test
+    void generatesACnsaSizedKeyByDefault() throws Exception {
+        assertThat(generatedKeySize(SecurityPolicy.Basic256Sha256, CertificateGenerator.DEFAULT_KEY_SIZE))
+            .isEqualTo(3072);
+    }
+
+    @Test
+    void honoursALargerGeneratedKeySize() throws Exception {
+        assertThat(generatedKeySize(SecurityPolicy.Aes256_Sha256_RsaPss, 4096)).isEqualTo(4096);
+    }
+
+    /**
+     * OPC UA Part 7 specifies the legacy SHA-1 policies for keys of at most 2048 bits, so the default stays there
+     * for them, while an explicitly requested size is still honoured for servers that demand more.
+     */
+    @Test
+    void keepsLegacyPoliciesAt2048BitsUnlessASizeIsRequested() throws Exception {
+        assertThat(generatedKeySize(SecurityPolicy.Basic128Rsa15, CertificateGenerator.DEFAULT_KEY_SIZE)).isEqualTo(2048);
+        assertThat(generatedKeySize(SecurityPolicy.Basic256, CertificateGenerator.DEFAULT_KEY_SIZE)).isEqualTo(2048);
+        assertThat(generatedKeySize(SecurityPolicy.Basic256, 4096)).isEqualTo(4096);
+    }
+
+    @Test
+    void rejectsAGeneratedKeySizeBelow2048() throws Exception {
+        assertThatThrownBy(() -> generatedKeySize(SecurityPolicy.Basic256Sha256, 1024))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessageContaining("generated-key-size");
+    }
+
+    private static int generatedKeySize(SecurityPolicy policy, int requestedKeySize) throws Exception {
+        OpcuaConfiguration cfg = new OpcuaConfiguration();
+        setField(cfg, "securityPolicy", policy);
+        setField(cfg, "generatedKeySize", requestedKeySize);
+        OpcuaDriverContext ctx = new OpcuaDriverContext();
+        ctx.openKeyStore(cfg);
+        return ((RSAPublicKey) ctx.getCertificateKeyPair().getCertificate().getPublicKey()).getModulus().bitLength();
     }
 
     private static void setField(Object target, String name, Object value) throws Exception {
