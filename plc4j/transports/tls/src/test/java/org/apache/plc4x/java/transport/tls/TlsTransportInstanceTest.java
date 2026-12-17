@@ -396,7 +396,7 @@ class TlsTransportInstanceTest {
             instance.registerDataListener(() -> {
                 secondNotification.countDown();
                 if (notifications.incrementAndGet() == 1) {
-                    throw new IllegalStateException("simulated parse failure");
+                    throw new AssertionError("simulated parse failure");
                 }
             });
 
