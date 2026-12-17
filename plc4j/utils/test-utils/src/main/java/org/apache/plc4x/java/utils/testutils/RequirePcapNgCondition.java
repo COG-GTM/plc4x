@@ -68,7 +68,7 @@ public class RequirePcapNgCondition implements ExecutionCondition {
                     return ConditionEvaluationResult.disabled("Test disabled due to too old libpcap version. Please install at least version 1.10.1 to support all features.");
                 }
             }
-        } catch(Throwable e) {
+        } catch (Exception | LinkageError e) {
             logger.info("Error detecting libpcap version.", e);
         }
         if(SystemUtils.IS_OS_WINDOWS) {

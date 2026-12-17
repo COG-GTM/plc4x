@@ -694,7 +694,7 @@ public class TlsTransportInstance extends BaseTransportInstance<TlsTransportConf
         }
         try {
             listener.run();
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LOGGER.error("Data listener failed", t);
         }
     }
@@ -706,15 +706,16 @@ public class TlsTransportInstance extends BaseTransportInstance<TlsTransportConf
     private void runReaderLoop() {
         try {
             runReaderLoopInternal();
-        } catch (Throwable t) {
+        } catch (Exception t) {
+            LOGGER.error("Reader loop failed", t);
+        } finally {
             // Nothing else reads this socket. If the loop ever leaves by an unexpected route the
             // transport must stop claiming to be open, rather than leave callers waiting on a
             // connection that can no longer receive.
-            LOGGER.error("Reader loop failed", t);
-        }
-        if (open) {
-            open = false;
-            notifyDisconnect(null);
+            if (open) {
+                open = false;
+                notifyDisconnect(null);
+            }
         }
     }
 

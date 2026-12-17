@@ -389,7 +389,7 @@ public class S7HCotpConnection extends ConnectionBase<S7Configuration> {
                 LOGGER.info("S7H heartbeat: primary recovered, switching active back to primary");
                 activeSlot.set(primaryRef);
             }
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LOGGER.debug("S7H heartbeat tick failed", t);
         }
     }

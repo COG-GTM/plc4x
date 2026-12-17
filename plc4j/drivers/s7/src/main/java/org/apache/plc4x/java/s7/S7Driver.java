@@ -227,7 +227,7 @@ public class S7Driver extends DriverBase implements PlcDiscoverer {
         try {
             S7PlcDiscoverer discoverer = new S7PlcDiscoverer();
             return discoverer.discoverWithHandler(discoveryRequest, handler);
-        } catch (Throwable t) {
+        } catch (Exception | LinkageError t) {
             // Most commonly: pcap4j missing at runtime, or libpcap not installed on host.
             LOGGER.info("S7 discovery unavailable: {}", t.getMessage());
             return CompletableFuture.failedFuture(t);

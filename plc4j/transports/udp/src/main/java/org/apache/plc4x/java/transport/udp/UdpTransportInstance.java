@@ -453,7 +453,7 @@ public class UdpTransportInstance implements AsyncTransportInstance<UdpTransport
 
         try {
             runSelectorLoopInternal();
-        } catch (Throwable t) {
+        } catch (Exception t) {
             // This loop is the only thing reading the channel. If it ever exits abnormally
             // there is nobody left to notice, so the transport must stop claiming to be open
             // instead of leaving callers waiting on a connection that can no longer receive.

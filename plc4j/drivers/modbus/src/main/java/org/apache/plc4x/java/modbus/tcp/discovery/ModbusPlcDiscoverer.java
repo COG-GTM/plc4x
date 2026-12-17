@@ -118,7 +118,7 @@ public class ModbusPlcDiscoverer implements PlcDiscoverer {
                 logger.debug("Found {} addresses: {}", inetAddresses.size(), inetAddresses);
                 possibleAddresses.addAll(inetAddresses);
             }
-        } catch (Throwable e) {
+        } catch (Exception | LinkageError e) {
             logger.error("Error collecting list of possible IP addresses", e);
             future.complete(new DefaultPlcDiscoveryResponse(
                 discoveryRequest, PlcResponseCode.INTERNAL_ERROR, Collections.emptyList()));

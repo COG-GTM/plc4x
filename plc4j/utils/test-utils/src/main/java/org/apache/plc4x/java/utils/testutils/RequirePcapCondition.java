@@ -48,9 +48,9 @@ public class RequirePcapCondition implements ExecutionCondition {
                 return ConditionEvaluationResult.enabled("Found libpcap version " + versionString);
             }
             logger.info("Could not parse a libpcap version from '{}'", libVersion);
-        } catch (Throwable t) {
-            // A missing native library surfaces as an Error (e.g. NoClassDefFoundError /
-            // UnsatisfiedLinkError), not an Exception - so catch Throwable here, otherwise the
+        } catch (Exception | LinkageError t) {
+            // A missing native library surfaces as a LinkageError (e.g. NoClassDefFoundError /
+            // UnsatisfiedLinkError), not an Exception - so catch it here too, otherwise the
             // whole annotated test class errors out instead of being cleanly disabled
             // (e.g. on Windows CI without Npcap installed).
             logger.info("Error detecting libpcap version.", t);

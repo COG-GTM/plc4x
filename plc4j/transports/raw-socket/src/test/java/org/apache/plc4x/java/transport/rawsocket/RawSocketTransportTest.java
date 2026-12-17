@@ -285,7 +285,7 @@ class RawSocketTransportTest {
         TransportInstance<RawSocketTransportConfiguration> instance = null;
         try {
             instance = transport.createTransportInstance(addressSegment, config, auditLog);
-        } catch (Throwable ignored) {
+        } catch (Exception | LinkageError ignored) {
             // Deliberately ignored - see the javadoc above.
         } finally {
             if (instance != null) {
