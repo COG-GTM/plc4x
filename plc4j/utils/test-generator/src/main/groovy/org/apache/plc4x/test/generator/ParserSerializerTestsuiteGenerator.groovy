@@ -29,11 +29,15 @@ import org.pcap4j.packet.EthernetPacket
 import org.pcap4j.packet.Packet
 import org.pcap4j.packet.TcpPacket
 import org.pcap4j.packet.UdpPacket
+import org.slf4j.Logger
+import org.slf4j.LoggerFactory
 
 import java.util.function.Consumer
 
 @CommandLine.Command(name = "pstg", version = "0.1-Alpha", mixinStandardHelpOptions = true)
 class ParserSerializerTestsuiteGenerator implements Runnable {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ParserSerializerTestsuiteGenerator.class)
 
     @CommandLine.Option(names = ["-d", "--debug"], description = "show debug information")
     boolean debug
@@ -192,7 +196,7 @@ class ParserSerializerTestsuiteGenerator implements Runnable {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace()
+            LOGGER.error("Error reading pcap file", e)
         } finally {
             pcapHandle.close()
         }

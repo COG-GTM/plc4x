@@ -257,8 +257,7 @@ def checkPythonVenv() {
     } catch (Exception e) {
         println "missing"
         println "--- failed with exception ---"
-        println e
-        e.printStackTrace()
+        log.error("Check failed", e)
         println "----------------------------------------------------"
         allConditionsMet = false
     }
@@ -337,8 +336,7 @@ def checkLibPcap(String minVersion, String os, String arch) {
         output = ""
         println "missing"
         println "--- exception ---"
-        println e
-        e.printStackTrace()
+        log.error("Check failed", e)
         println "-----------------"
         allConditionsMet = false
     }

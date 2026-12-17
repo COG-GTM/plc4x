@@ -94,7 +94,7 @@ public class TestMiloServer {
         try {
             NonceUtil.blockUntilSecureRandomSeeded(10, TimeUnit.SECONDS);
         } catch (ExecutionException | InterruptedException | TimeoutException e) {
-            e.printStackTrace();
+            LoggerFactory.getLogger(TestMiloServer.class).error("Secure random was not seeded", e);
             System.exit(-1);
         }
     }
