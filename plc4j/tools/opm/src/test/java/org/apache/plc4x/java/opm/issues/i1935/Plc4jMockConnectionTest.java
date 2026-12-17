@@ -29,11 +29,15 @@ import org.apache.plc4x.java.spi.values.PlcSTRING;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 public class Plc4jMockConnectionTest {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Plc4jMockConnectionTest.class);
 
     @Test
     @Disabled("This is only used for manual execution")
@@ -63,7 +67,7 @@ public class Plc4jMockConnectionTest {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.error("Error reading from mock connection", e);
         }
     }
 }

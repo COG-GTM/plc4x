@@ -192,7 +192,8 @@ class ParserSerializerTestsuiteGenerator implements Runnable {
                 }
             }
         } catch (Exception e) {
-            e.printStackTrace()
+            errorOutput "Error reading pcap file %s", pcapFile
+            throw e
         } finally {
             pcapHandle.close()
         }
