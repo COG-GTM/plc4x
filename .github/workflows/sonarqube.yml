@@ -53,9 +53,9 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Compile sources for analysis
+      - name: Build Java modules for analysis
         if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
-        run: ./mvnw -B -DskipTests -P with-java compile
+        run: ./mvnw -B -DskipTests -P with-java install
 
       - name: SonarQube Scan
         if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
