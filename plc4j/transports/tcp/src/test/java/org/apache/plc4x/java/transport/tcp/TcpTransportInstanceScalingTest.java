@@ -109,12 +109,12 @@ class TcpTransportInstanceScalingTest {
                 "expected ~all connections open, got " + openCount + "/" + CONNECTIONS);
         } finally {
             for (TcpTransportInstance c : clients) {
-                try { c.close(); } catch (Exception ignored) { }
+                try { c.close(); } catch (Exception ignored) { /* best-effort cleanup */ }
             }
             volatileFlag.running = false;
             synchronized (serverSide) {
                 for (SocketChannel s : serverSide) {
-                    try { s.close(); } catch (Exception ignored) { }
+                    try { s.close(); } catch (Exception ignored) { /* best-effort cleanup */ }
                 }
             }
             server.close();

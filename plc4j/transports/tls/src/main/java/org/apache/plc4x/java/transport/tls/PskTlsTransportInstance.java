@@ -284,7 +284,9 @@ public class PskTlsTransportInstance extends BaseTransportInstance<PskTlsTranspo
             if (plainSocket != null && !plainSocket.isClosed()) {
                 plainSocket.close();
             }
-        } catch (IOException ignored) {}
+        } catch (IOException ignored) {
+            // Closing quietly: the socket is being discarded and there is nothing to recover.
+        }
     }
 
     public InetSocketAddress getLocalAddress() {

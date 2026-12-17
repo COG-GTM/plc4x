@@ -192,7 +192,9 @@ public class OutgoingPlcMessageHandler {
                 if (Modifier.isStatic(m.getModifiers())) {
                     return m.invoke(null, value);
                 }
-            } catch (NoSuchMethodException ignored) {}
+            } catch (NoSuchMethodException ignored) {
+                // No valueOf(String): fall through to the next strategy.
+            }
 
             // If the type is a primitive, get the corresponding object-type.
             if (type.isPrimitive()) {
@@ -213,7 +215,9 @@ public class OutgoingPlcMessageHandler {
             try {
                 Constructor<?> c = type.getConstructor(String.class);
                 return c.newInstance(value);
-            } catch (NoSuchMethodException ignored) {}
+            } catch (NoSuchMethodException ignored) {
+                // No String constructor: report the type as unparseable below.
+            }
 
             throw new IllegalArgumentException(
                 "Don't know how to parse type: " + type.getName()

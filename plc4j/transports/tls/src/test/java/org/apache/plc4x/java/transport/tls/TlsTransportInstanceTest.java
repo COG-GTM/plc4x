@@ -748,7 +748,9 @@ class TlsTransportInstanceTest {
                     socket.getOutputStream().flush();
                     Thread.sleep(2000);
                     socket.close();
-                } catch (Exception ignored) {}
+                } catch (Exception ignored) {
+                    // The client aborting the bogus handshake is expected; nothing to verify here.
+                }
                 return null;
             });
 
