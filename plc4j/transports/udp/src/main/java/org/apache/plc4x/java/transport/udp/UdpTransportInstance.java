@@ -463,7 +463,8 @@ public class UdpTransportInstance implements AsyncTransportInstance<UdpTransport
             // instead of leaving callers waiting on a connection that can no longer receive.
             if (open) {
                 open = false;
-                notifyDisconnect(failure);
+                notifyDisconnect(failure != null ? failure
+                    : new TransportException("UDP selector loop stopped while the transport was open"));
             }
         }
 
