@@ -3,13 +3,14 @@
     "antora": "3.2.3"
   },
   "dependencies": {
-    "@antora/lunr-extension": "1.0.0-alpha.9",
+    "@antora/lunr-extension": "1.0.0-alpha.8",
     "asciidoctor-kroki": "0.15.4",
     "target": "^0.0.2"
   },
   "overrides": {
     "asciidoctor-opal-runtime": {
       "glob": "^14.0.6"
-    }
+    },
+    "css-what": "^8.1.0"
   }
 }
