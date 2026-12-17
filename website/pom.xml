@@ -436,7 +436,7 @@
 
         </executions>
         <configuration>
-          <nodeVersion>v22.23.4</nodeVersion>
+          <nodeVersion>v22.24.0</nodeVersion>
           <workingDirectory>${pom.basedir}/target</workingDirectory>
           <installDirectory>${pom.basedir}/target</installDirectory>
         </configuration>
