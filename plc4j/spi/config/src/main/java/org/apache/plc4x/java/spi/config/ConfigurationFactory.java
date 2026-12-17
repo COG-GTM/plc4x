@@ -173,7 +173,7 @@ public class ConfigurationFactory {
                     if (configClass.isAssignableFrom(configuration.getClass())) {
                         try {
                             ((HasConfiguration) obj).setConfiguration(configuration);
-                        } catch (Throwable t) {
+                        } catch (Exception t) {
                             LOGGER.error("Error setting the configuration", t);
                             throw new PlcRuntimeException("Error setting the configuration", t);
                         }

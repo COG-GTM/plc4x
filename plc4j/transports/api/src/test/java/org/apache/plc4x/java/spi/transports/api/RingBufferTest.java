@@ -336,7 +336,7 @@ class RingBufferTest {
                         Thread.sleep(1);
                     }
                 }
-            } catch (Throwable t) {
+            } catch (Exception | AssertionError t) {
                 errors.add(t);
             } finally {
                 doneLatch.countDown();
@@ -356,7 +356,7 @@ class RingBufferTest {
                     byte[] data = concurrentBuffer.read(toRead);
                     assertNotNull(data);
                 }
-            } catch (Throwable t) {
+            } catch (Exception | AssertionError t) {
                 errors.add(t);
             } finally {
                 doneLatch.countDown();

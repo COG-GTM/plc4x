@@ -58,6 +58,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.function.Consumer;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -232,18 +233,19 @@ public class CtrlXConnection implements PlcConnection, PlcPinger, PlcBrowser {
     @Override
     public CompletableFuture<PlcBrowseResponse> browseWithInterceptor(PlcBrowseRequest browseRequest, PlcBrowseRequestInterceptor interceptor) {
         CompletableFuture<PlcBrowseResponse> future = new CompletableFuture<>();
-        executorService.execute(() -> {
-            // Whatever happens in here, the caller is waiting on this future and has no other way
-            // to learn that it went wrong. Anything thrown out of a Runnable handed to an executor
-            // goes to the thread's uncaught handler and leaves the future waiting for good, so a
-            // failure has to be turned into a completion rather than allowed to escape.
-            try {
-                doBrowse(browseRequest, interceptor, future);
-            } catch (Throwable e) {
-                future.completeExceptionally(
-                    new PlcProtocolException("Error browsing remote", e));
-            }
-        });
+        // Whatever happens in here, the caller is waiting on this future and has no other way
+        // to learn that it went wrong. Anything thrown out of a Runnable handed to an executor
+        // goes to the thread's uncaught handler and leaves the future waiting for good, so a
+        // failure has to be turned into a completion rather than allowed to escape. runAsync
+        // captures whatever the browse throws and hands it to whenComplete.
+        CompletableFuture.runAsync(() -> doBrowse(browseRequest, interceptor, future), executorService)
+            .whenComplete((ignored, failure) -> {
+                if (failure != null) {
+                    Throwable cause = (failure instanceof CompletionException && failure.getCause() != null)
+                        ? failure.getCause() : failure;
+                    future.completeExceptionally(new PlcProtocolException("Error browsing remote", cause));
+                }
+            });
         return future;
     }
 

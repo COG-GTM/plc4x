@@ -372,7 +372,7 @@ public class TcpTransportInstance extends BaseTransportInstance<TcpTransportConf
         }
         try {
             listener.run();
-        } catch (Throwable t) {
+        } catch (Exception t) {
             LOGGER.error("Data listener failed", t);
         }
     }

@@ -95,7 +95,7 @@ public class ProfinetChannel {
         return packet -> {
             try {
                 handlePacket(packet, localMacAddress);
-            } catch (Throwable t) {
+            } catch (Exception t) {
                 // pcap4j hands each captured packet to this listener on the capture thread, and
                 // the source address in a frame is whoever wrote it there. One frame we cannot
                 // make sense of has to cost that frame: taking the loop with it would stop every
