@@ -372,7 +372,7 @@ public class TcpTransportInstance extends BaseTransportInstance<TcpTransportConf
         }
         try {
             listener.run();
-        } catch (Exception t) {
+        } catch (Exception | AssertionError | StackOverflowError t) {
             LOGGER.error("Data listener failed", t);
         }
     }

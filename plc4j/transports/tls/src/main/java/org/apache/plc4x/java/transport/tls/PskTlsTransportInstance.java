@@ -513,7 +513,7 @@ public class PskTlsTransportInstance extends BaseTransportInstance<PskTlsTranspo
         }
         try {
             listener.run();
-        } catch (Exception t) {
+        } catch (Exception | AssertionError | StackOverflowError t) {
             LOGGER.error("Data listener failed", t);
         }
     }
@@ -521,7 +521,7 @@ public class PskTlsTransportInstance extends BaseTransportInstance<PskTlsTranspo
     private void runReaderLoop() {
         try {
             runReaderLoopInternal();
-        } catch (Exception t) {
+        } catch (Exception | AssertionError | StackOverflowError t) {
             LOGGER.error("Reader loop failed", t);
         } finally {
             // Nothing else reads this socket. If the loop ever leaves by an unexpected route the
