@@ -23,7 +23,7 @@
 
   <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
     <encoder>
-      <pattern>%d %5p | %t | %-55logger{55} | %m %n</pattern>
+      <pattern>%d %5p | %t | [%X{correlationId:-}] | %-55logger{55} | %m %n</pattern>
     </encoder>
   </appender>
 
