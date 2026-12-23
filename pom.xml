@@ -145,16 +145,16 @@
     <httpcore.version>4.4.16</httpcore.version>
     <!-- Since Jackson 2.20 the "jackson-annotations" artifact is released with a two-segment
          version (2.20, 2.21, 2.22) while all the implementation artifacts (core, databind,
-         dataformat-*) keep the usual three segments (2.22.2). So "jackson-annotations" needs
+         dataformat-*) keep the usual three segments (2.22.3). So "jackson-annotations" needs
          its own property: it is NOT a stale or diverging version, it's just how Jackson
          numbers that one artifact. See the comment in jackson-bom, which does exactly the
          same thing with its "jackson.version.annotations" property.
          When bumping: take "jackson-api.version" from the "jackson.version.annotations"
          property of the matching jackson-bom - it does not track the patch line, so several
          "jackson.version" releases in a row can map to the same value (both 2.21.4 and
-         2.22.2 pair with jackson-annotations 2.22). -->
+         2.22.3 pair with jackson-annotations 2.22). -->
     <jackson-api.version>2.22</jackson-api.version>
-    <jackson.version>${jackson-api.version}.2</jackson.version>
+    <jackson.version>${jackson-api.version}.3</jackson.version>
     <woodstox-core.version>7.2.2</woodstox-core.version>
     <jakarta-annotation.version>3.0.0</jakarta-annotation.version>
     <java-websocket.version>1.6.0</java-websocket.version>
